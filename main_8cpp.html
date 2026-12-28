@@ -164,46 +164,47 @@ Variables</h2></td></tr>
 <div class="fragment"><div class="line"><span class="lineno">   45</span>             {</div>
 <div class="line"><span class="lineno">   46</span>    Serial.begin(115200);</div>
 <div class="line"><span class="lineno">   47</span>    <span class="keywordflow">while</span> (!Serial);</div>
-<div class="line"><span class="lineno">   48</span> </div>
-<div class="line"><span class="lineno">   49</span>    <a class="code hl_function" href="classLogger.html#ac862952b8ffa9de295a496af0108785c">Logger::error</a>(<span class="stringliteral">&quot;This is test error message.&quot;</span>);    <span class="comment">// Should always print</span></div>
-<div class="line"><span class="lineno">   50</span>    <a class="code hl_function" href="classLogger.html#a4d229b17ee039e273686455c74382ec6">Logger::warning</a>(<span class="stringliteral">&quot;This test a warning message.&quot;</span>); <span class="comment">// Should not print if LOG_LEVEL=LOG_ERROR</span></div>
-<div class="line"><span class="lineno">   51</span>    <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>(<span class="stringliteral">&quot;This is test info message.&quot;</span>);      <span class="comment">// Should not print if LOG_LEVEL=LOG_ERROR</span></div>
-<div class="line"><span class="lineno">   52</span>    <a class="code hl_function" href="classLogger.html#abeffd58a6beace1b1c01a5324227fd83">Logger::debug</a>(<span class="stringliteral">&quot;This is test debug message.&quot;</span>);    <span class="comment">// Should not print if LOG_LEVEL=LOG_ERROR</span></div>
-<div class="line"><span class="lineno">   53</span> </div>
-<div class="line"><span class="lineno">   54</span>    <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>(<span class="stringliteral">&quot;Initializing...&quot;</span>);</div>
-<div class="line"><span class="lineno">   55</span> </div>
-<div class="line"><span class="lineno">   56</span><span class="preprocessor">#ifdef RUN_I2C_SCANNER</span></div>
-<div class="line"><span class="lineno">   57</span>    <span class="keywordflow">if</span> (RUN_I2C_SCANNER == <span class="keyword">true</span>) {</div>
-<div class="line"><span class="lineno">   58</span>        <span class="comment">// Run I2C scanner code</span></div>
-<div class="line"><span class="lineno">   59</span>    }</div>
-<div class="line"><span class="lineno">   60</span><span class="preprocessor">#endif</span></div>
-<div class="line"><span class="lineno">   61</span> </div>
-<div class="line"><span class="lineno">   62</span>    <span class="comment">// Initialize the display</span></div>
-<div class="line"><span class="lineno">   63</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="#a136eaecbaec3846cfa8fab715e6b1649">displayManager</a>.initialize()) {</div>
-<div class="line"><span class="lineno">   64</span>        <a class="code hl_function" href="classLogger.html#ac862952b8ffa9de295a496af0108785c">Logger::error</a>(<span class="stringliteral">&quot;Display initialization failed!&quot;</span>);</div>
-<div class="line"><span class="lineno">   65</span>        <span class="keywordflow">for</span> (;;); <span class="comment">// Halt if display initialization fails</span></div>
-<div class="line"><span class="lineno">   66</span>    }</div>
-<div class="line"><span class="lineno">   67</span> </div>
-<div class="line"><span class="lineno">   68</span><span class="preprocessor">#ifdef RUN_DISPLAY_CHECK</span></div>
-<div class="line"><span class="lineno">   69</span>    <span class="keywordflow">if</span> (RUN_DISPLAY_CHECK == <span class="keyword">true</span>) {</div>
-<div class="line"><span class="lineno">   70</span>        <span class="comment">// Run display check code</span></div>
-<div class="line"><span class="lineno">   71</span>    }</div>
-<div class="line"><span class="lineno">   72</span><span class="preprocessor">#endif</span></div>
-<div class="line"><span class="lineno">   73</span> </div>
-<div class="line"><span class="lineno">   74</span>    <a class="code hl_variable" href="#a136eaecbaec3846cfa8fab715e6b1649">displayManager</a>.splashScreen(<span class="stringliteral">&quot;Initializing...&quot;</span>);</div>
-<div class="line"><span class="lineno">   75</span>    delay(2000);</div>
-<div class="line"><span class="lineno">   76</span> </div>
-<div class="line"><span class="lineno">   77</span>    <span class="comment">// Initialize sensors</span></div>
-<div class="line"><span class="lineno">   78</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.initializeSensors()) {</div>
-<div class="line"><span class="lineno">   79</span>        <a class="code hl_variable" href="#a136eaecbaec3846cfa8fab715e6b1649">displayManager</a>.splashScreen(<span class="stringliteral">&quot;Sensor init failed!&quot;</span>);</div>
-<div class="line"><span class="lineno">   80</span>        <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>(<span class="stringliteral">&quot;Sensor init failed!&quot;</span>);</div>
-<div class="line"><span class="lineno">   81</span>        <span class="keywordflow">for</span> (;;); <span class="comment">// Halt if sensor initialization fails</span></div>
-<div class="line"><span class="lineno">   82</span>    }</div>
-<div class="line"><span class="lineno">   83</span> </div>
-<div class="line"><span class="lineno">   84</span>    <span class="comment">// Check and calibrate the SCD30 sensor</span></div>
-<div class="line"><span class="lineno">   85</span>    <a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.checkAndCalibrateSCD30();</div>
-<div class="line"><span class="lineno">   86</span>    <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>(<span class="stringliteral">&quot;Initialization complete.&quot;</span>);</div>
-<div class="line"><span class="lineno">   87</span>}</div>
+<div class="line"><span class="lineno">   48</span>    EEPROM.begin(512);</div>
+<div class="line"><span class="lineno">   49</span> </div>
+<div class="line"><span class="lineno">   50</span>    <a class="code hl_function" href="classLogger.html#ac862952b8ffa9de295a496af0108785c">Logger::error</a>(<span class="stringliteral">&quot;This is test error message.&quot;</span>);    <span class="comment">// Should always print</span></div>
+<div class="line"><span class="lineno">   51</span>    <a class="code hl_function" href="classLogger.html#a4d229b17ee039e273686455c74382ec6">Logger::warning</a>(<span class="stringliteral">&quot;This test a warning message.&quot;</span>); <span class="comment">// Should not print if LOG_LEVEL=LOG_ERROR</span></div>
+<div class="line"><span class="lineno">   52</span>    <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>(<span class="stringliteral">&quot;This is test info message.&quot;</span>);      <span class="comment">// Should not print if LOG_LEVEL=LOG_ERROR</span></div>
+<div class="line"><span class="lineno">   53</span>    <a class="code hl_function" href="classLogger.html#abeffd58a6beace1b1c01a5324227fd83">Logger::debug</a>(<span class="stringliteral">&quot;This is test debug message.&quot;</span>);    <span class="comment">// Should not print if LOG_LEVEL=LOG_ERROR</span></div>
+<div class="line"><span class="lineno">   54</span> </div>
+<div class="line"><span class="lineno">   55</span>    <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>(<span class="stringliteral">&quot;Initializing...&quot;</span>);</div>
+<div class="line"><span class="lineno">   56</span> </div>
+<div class="line"><span class="lineno">   57</span><span class="preprocessor">#ifdef RUN_I2C_SCANNER</span></div>
+<div class="line"><span class="lineno">   58</span>    <span class="keywordflow">if</span> (RUN_I2C_SCANNER == <span class="keyword">true</span>) {</div>
+<div class="line"><span class="lineno">   59</span>        <span class="comment">// Run I2C scanner code</span></div>
+<div class="line"><span class="lineno">   60</span>    }</div>
+<div class="line"><span class="lineno">   61</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">   62</span> </div>
+<div class="line"><span class="lineno">   63</span>    <span class="comment">// Initialize the display</span></div>
+<div class="line"><span class="lineno">   64</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="#a136eaecbaec3846cfa8fab715e6b1649">displayManager</a>.initialize()) {</div>
+<div class="line"><span class="lineno">   65</span>        <a class="code hl_function" href="classLogger.html#ac862952b8ffa9de295a496af0108785c">Logger::error</a>(<span class="stringliteral">&quot;Display initialization failed!&quot;</span>);</div>
+<div class="line"><span class="lineno">   66</span>        <span class="keywordflow">for</span> (;;); <span class="comment">// Halt if display initialization fails</span></div>
+<div class="line"><span class="lineno">   67</span>    }</div>
+<div class="line"><span class="lineno">   68</span> </div>
+<div class="line"><span class="lineno">   69</span><span class="preprocessor">#ifdef RUN_DISPLAY_CHECK</span></div>
+<div class="line"><span class="lineno">   70</span>    <span class="keywordflow">if</span> (RUN_DISPLAY_CHECK == <span class="keyword">true</span>) {</div>
+<div class="line"><span class="lineno">   71</span>        <span class="comment">// Run display check code</span></div>
+<div class="line"><span class="lineno">   72</span>    }</div>
+<div class="line"><span class="lineno">   73</span><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="lineno">   74</span> </div>
+<div class="line"><span class="lineno">   75</span>    <a class="code hl_variable" href="#a136eaecbaec3846cfa8fab715e6b1649">displayManager</a>.splashScreen(<span class="stringliteral">&quot;Initializing...&quot;</span>);</div>
+<div class="line"><span class="lineno">   76</span>    delay(2000);</div>
+<div class="line"><span class="lineno">   77</span> </div>
+<div class="line"><span class="lineno">   78</span>    <span class="comment">// Initialize sensors</span></div>
+<div class="line"><span class="lineno">   79</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.initializeSensors()) {</div>
+<div class="line"><span class="lineno">   80</span>        <a class="code hl_variable" href="#a136eaecbaec3846cfa8fab715e6b1649">displayManager</a>.splashScreen(<span class="stringliteral">&quot;Sensor init failed!&quot;</span>);</div>
+<div class="line"><span class="lineno">   81</span>        <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>(<span class="stringliteral">&quot;Sensor init failed!&quot;</span>);</div>
+<div class="line"><span class="lineno">   82</span>        <span class="keywordflow">for</span> (;;); <span class="comment">// Halt if sensor initialization fails</span></div>
+<div class="line"><span class="lineno">   83</span>    }</div>
+<div class="line"><span class="lineno">   84</span> </div>
+<div class="line"><span class="lineno">   85</span>    <span class="comment">// Check and calibrate the SCD30 sensor</span></div>
+<div class="line"><span class="lineno">   86</span>    <a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.checkAndCalibrateSCD30();</div>
+<div class="line"><span class="lineno">   87</span>    <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>(<span class="stringliteral">&quot;Initialization complete.&quot;</span>);</div>
+<div class="line"><span class="lineno">   88</span>}</div>
 <div class="ttc" id="aclassLogger_html_a0c5851d03ba2e560bfd57aeb713267b3"><div class="ttname"><a href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a></div><div class="ttdeci">static void info(const char *message)</div><div class="ttdoc">Logs an informational message.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8cpp_source.html#l00086">Logger.cpp:86</a></div></div>
 <div class="ttc" id="aclassLogger_html_a4d229b17ee039e273686455c74382ec6"><div class="ttname"><a href="classLogger.html#a4d229b17ee039e273686455c74382ec6">Logger::warning</a></div><div class="ttdeci">static void warning(const char *message)</div><div class="ttdoc">Logs a warning message.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8cpp_source.html#l00077">Logger.cpp:77</a></div></div>
 <div class="ttc" id="aclassLogger_html_abeffd58a6beace1b1c01a5324227fd83"><div class="ttname"><a href="classLogger.html#abeffd58a6beace1b1c01a5324227fd83">Logger::debug</a></div><div class="ttdeci">static void debug(const char *message)</div><div class="ttdoc">Logs a debug message.</div><div class="ttdef"><b>Definition</b> <a href="Logger_8cpp_source.html#l00095">Logger.cpp:95</a></div></div>
@@ -236,48 +237,48 @@ Here is the call graph for this function:</div>
 <p>Main loop for retrieving sensor data and updating the display. </p>
 <p>This function continuously retrieves sensor data, logs the readings, and updates the display. It displays warnings if CO2 levels exceed predefined thresholds or normal readings otherwise. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8cpp_source.html#l00095">95</a> of file <a class="el" href="main_8cpp_source.html">main.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   95</span>            {</div>
-<div class="line"><span class="lineno">   96</span>    <a class="code hl_function" href="classLogger.html#abeffd58a6beace1b1c01a5324227fd83">Logger::debug</a>(<span class="stringliteral">&quot;Entering loop...&quot;</span>);</div>
-<div class="line"><span class="lineno">   97</span> </div>
-<div class="line"><span class="lineno">   98</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.isDataAvailable()) {</div>
-<div class="line"><span class="lineno">   99</span>        <a class="code hl_function" href="classLogger.html#abeffd58a6beace1b1c01a5324227fd83">Logger::debug</a>(<span class="stringliteral">&quot;Sensor data is available.&quot;</span>);</div>
-<div class="line"><span class="lineno">  100</span> </div>
-<div class="line"><span class="lineno">  101</span>        <span class="comment">// Retrieve sensor readings</span></div>
-<div class="line"><span class="lineno">  102</span>        <span class="keywordtype">float</span> co2 = <a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.getCO2();</div>
-<div class="line"><span class="lineno">  103</span>        <span class="keywordtype">float</span> temperatureSCD = <a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.getTemperatureSCD();</div>
-<div class="line"><span class="lineno">  104</span>        <span class="keywordtype">float</span> humidity = <a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.getHumidity();</div>
-<div class="line"><span class="lineno">  105</span>        <span class="keywordtype">float</span> temperatureBMP = <a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.getTemperatureBMP();</div>
-<div class="line"><span class="lineno">  106</span>        <span class="keywordtype">float</span> pressure = <a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.getPressure();</div>
-<div class="line"><span class="lineno">  107</span> </div>
-<div class="line"><span class="lineno">  108</span>        <a class="code hl_function" href="classLogger.html#abeffd58a6beace1b1c01a5324227fd83">Logger::debug</a>(<span class="stringliteral">&quot;Sensor readings retrieved.&quot;</span>);</div>
-<div class="line"><span class="lineno">  109</span>        <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>((<span class="stringliteral">&quot;CO2: &quot;</span> + String(co2) + <span class="stringliteral">&quot; ppm&quot;</span>).c_str());</div>
-<div class="line"><span class="lineno">  110</span>        <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>((<span class="stringliteral">&quot;Temperature (SCD30): &quot;</span> + String(temperatureSCD) + <span class="stringliteral">&quot; °C&quot;</span>).c_str());</div>
-<div class="line"><span class="lineno">  111</span>        <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>((<span class="stringliteral">&quot;Temperature (BMP280): &quot;</span> + String(temperatureBMP) + <span class="stringliteral">&quot; °C&quot;</span>).c_str());</div>
-<div class="line"><span class="lineno">  112</span>        <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>((<span class="stringliteral">&quot;Humidity: &quot;</span> + String(humidity) + <span class="stringliteral">&quot; %&quot;</span>).c_str());</div>
-<div class="line"><span class="lineno">  113</span>        <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>((<span class="stringliteral">&quot;Pressure: &quot;</span> + String(pressure) + <span class="stringliteral">&quot; hPa&quot;</span>).c_str());</div>
-<div class="line"><span class="lineno">  114</span> </div>
-<div class="line"><span class="lineno">  115</span>        <span class="comment">// Display warnings or normal readings based on CO2 levels</span></div>
-<div class="line"><span class="lineno">  116</span>        <span class="keywordflow">if</span> (co2 &gt; CO2_CRITICAL_THRESHOLD) {</div>
-<div class="line"><span class="lineno">  117</span>            <a class="code hl_function" href="classLogger.html#a4d229b17ee039e273686455c74382ec6">Logger::warning</a>(<span class="stringliteral">&quot;CRITICAL: High CO2 levels!&quot;</span>);</div>
-<div class="line"><span class="lineno">  118</span>            <a class="code hl_variable" href="#a136eaecbaec3846cfa8fab715e6b1649">displayManager</a>.showBlinkingWarning(</div>
-<div class="line"><span class="lineno">  119</span>                <span class="stringliteral">&quot;CRITICAL:&quot;</span>, <span class="stringliteral">&quot;High CO2&quot;</span>, <span class="stringliteral">&quot;levels!&quot;</span>, <span class="stringliteral">&quot;&quot;</span>,</div>
-<div class="line"><span class="lineno">  120</span>                co2, temperatureSCD, temperatureBMP, humidity, pressure);</div>
-<div class="line"><span class="lineno">  121</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (co2 &gt; CO2_MODERATE_THRESHOLD) {</div>
-<div class="line"><span class="lineno">  122</span>            <a class="code hl_function" href="classLogger.html#a4d229b17ee039e273686455c74382ec6">Logger::warning</a>(<span class="stringliteral">&quot;MODERATE: Elevated CO2 levels!&quot;</span>);</div>
-<div class="line"><span class="lineno">  123</span>            <a class="code hl_variable" href="#a136eaecbaec3846cfa8fab715e6b1649">displayManager</a>.showBlinkingWarning(</div>
-<div class="line"><span class="lineno">  124</span>                <span class="stringliteral">&quot;MODERATE:&quot;</span>, <span class="stringliteral">&quot;Elevated CO2&quot;</span>, <span class="stringliteral">&quot;levels!&quot;</span>, <span class="stringliteral">&quot;&quot;</span>,</div>
-<div class="line"><span class="lineno">  125</span>                co2, temperatureSCD, temperatureBMP, humidity, pressure);</div>
-<div class="line"><span class="lineno">  126</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  127</span>            <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>(<span class="stringliteral">&quot;Displaying normal readings.&quot;</span>);</div>
-<div class="line"><span class="lineno">  128</span>            <a class="code hl_variable" href="#a136eaecbaec3846cfa8fab715e6b1649">displayManager</a>.showNormalScreen(co2, temperatureSCD, temperatureBMP, humidity, pressure);</div>
-<div class="line"><span class="lineno">  129</span>        }</div>
-<div class="line"><span class="lineno">  130</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  131</span>        <a class="code hl_function" href="classLogger.html#abeffd58a6beace1b1c01a5324227fd83">Logger::debug</a>(<span class="stringliteral">&quot;Sensor data not available.&quot;</span>);</div>
-<div class="line"><span class="lineno">  132</span>    }</div>
-<div class="line"><span class="lineno">  133</span> </div>
-<div class="line"><span class="lineno">  134</span>    delay(1000); <span class="comment">// Short delay for smoother blinking</span></div>
-<div class="line"><span class="lineno">  135</span>}</div>
+<p class="definition">Definition at line <a class="el" href="main_8cpp_source.html#l00096">96</a> of file <a class="el" href="main_8cpp_source.html">main.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   96</span>            {</div>
+<div class="line"><span class="lineno">   97</span>    <a class="code hl_function" href="classLogger.html#abeffd58a6beace1b1c01a5324227fd83">Logger::debug</a>(<span class="stringliteral">&quot;Entering loop...&quot;</span>);</div>
+<div class="line"><span class="lineno">   98</span> </div>
+<div class="line"><span class="lineno">   99</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.isDataAvailable()) {</div>
+<div class="line"><span class="lineno">  100</span>        <a class="code hl_function" href="classLogger.html#abeffd58a6beace1b1c01a5324227fd83">Logger::debug</a>(<span class="stringliteral">&quot;Sensor data is available.&quot;</span>);</div>
+<div class="line"><span class="lineno">  101</span> </div>
+<div class="line"><span class="lineno">  102</span>        <span class="comment">// Retrieve sensor readings</span></div>
+<div class="line"><span class="lineno">  103</span>        <span class="keywordtype">float</span> co2 = <a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.getCO2();</div>
+<div class="line"><span class="lineno">  104</span>        <span class="keywordtype">float</span> temperatureSCD = <a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.getTemperatureSCD();</div>
+<div class="line"><span class="lineno">  105</span>        <span class="keywordtype">float</span> humidity = <a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.getHumidity();</div>
+<div class="line"><span class="lineno">  106</span>        <span class="keywordtype">float</span> temperatureBMP = <a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.getTemperatureBMP();</div>
+<div class="line"><span class="lineno">  107</span>        <span class="keywordtype">float</span> pressure = <a class="code hl_variable" href="#a9996dbd27067a1f5b043af338b3e3cbe">sensorManager</a>.getPressure();</div>
+<div class="line"><span class="lineno">  108</span> </div>
+<div class="line"><span class="lineno">  109</span>        <a class="code hl_function" href="classLogger.html#abeffd58a6beace1b1c01a5324227fd83">Logger::debug</a>(<span class="stringliteral">&quot;Sensor readings retrieved.&quot;</span>);</div>
+<div class="line"><span class="lineno">  110</span>        <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>((<span class="stringliteral">&quot;CO2: &quot;</span> + String(co2) + <span class="stringliteral">&quot; ppm&quot;</span>).c_str());</div>
+<div class="line"><span class="lineno">  111</span>        <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>((<span class="stringliteral">&quot;Temperature (SCD30): &quot;</span> + String(temperatureSCD) + <span class="stringliteral">&quot; °C&quot;</span>).c_str());</div>
+<div class="line"><span class="lineno">  112</span>        <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>((<span class="stringliteral">&quot;Temperature (BMP280): &quot;</span> + String(temperatureBMP) + <span class="stringliteral">&quot; °C&quot;</span>).c_str());</div>
+<div class="line"><span class="lineno">  113</span>        <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>((<span class="stringliteral">&quot;Humidity: &quot;</span> + String(humidity) + <span class="stringliteral">&quot; %&quot;</span>).c_str());</div>
+<div class="line"><span class="lineno">  114</span>        <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>((<span class="stringliteral">&quot;Pressure: &quot;</span> + String(pressure) + <span class="stringliteral">&quot; hPa&quot;</span>).c_str());</div>
+<div class="line"><span class="lineno">  115</span> </div>
+<div class="line"><span class="lineno">  116</span>        <span class="comment">// Display warnings or normal readings based on CO2 levels</span></div>
+<div class="line"><span class="lineno">  117</span>        <span class="keywordflow">if</span> (co2 &gt; CO2_CRITICAL_THRESHOLD) {</div>
+<div class="line"><span class="lineno">  118</span>            <a class="code hl_function" href="classLogger.html#a4d229b17ee039e273686455c74382ec6">Logger::warning</a>(<span class="stringliteral">&quot;CRITICAL: High CO2 levels!&quot;</span>);</div>
+<div class="line"><span class="lineno">  119</span>            <a class="code hl_variable" href="#a136eaecbaec3846cfa8fab715e6b1649">displayManager</a>.showBlinkingWarning(</div>
+<div class="line"><span class="lineno">  120</span>                <span class="stringliteral">&quot;CRITICAL:&quot;</span>, <span class="stringliteral">&quot;High CO2&quot;</span>, <span class="stringliteral">&quot;levels!&quot;</span>, <span class="stringliteral">&quot;&quot;</span>,</div>
+<div class="line"><span class="lineno">  121</span>                co2, temperatureSCD, temperatureBMP, humidity, pressure);</div>
+<div class="line"><span class="lineno">  122</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (co2 &gt; CO2_MODERATE_THRESHOLD) {</div>
+<div class="line"><span class="lineno">  123</span>            <a class="code hl_function" href="classLogger.html#a4d229b17ee039e273686455c74382ec6">Logger::warning</a>(<span class="stringliteral">&quot;MODERATE: Elevated CO2 levels!&quot;</span>);</div>
+<div class="line"><span class="lineno">  124</span>            <a class="code hl_variable" href="#a136eaecbaec3846cfa8fab715e6b1649">displayManager</a>.showBlinkingWarning(</div>
+<div class="line"><span class="lineno">  125</span>                <span class="stringliteral">&quot;MODERATE:&quot;</span>, <span class="stringliteral">&quot;Elevated CO2&quot;</span>, <span class="stringliteral">&quot;levels!&quot;</span>, <span class="stringliteral">&quot;&quot;</span>,</div>
+<div class="line"><span class="lineno">  126</span>                co2, temperatureSCD, temperatureBMP, humidity, pressure);</div>
+<div class="line"><span class="lineno">  127</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  128</span>            <a class="code hl_function" href="classLogger.html#a0c5851d03ba2e560bfd57aeb713267b3">Logger::info</a>(<span class="stringliteral">&quot;Displaying normal readings.&quot;</span>);</div>
+<div class="line"><span class="lineno">  129</span>            <a class="code hl_variable" href="#a136eaecbaec3846cfa8fab715e6b1649">displayManager</a>.showNormalScreen(co2, temperatureSCD, temperatureBMP, humidity, pressure);</div>
+<div class="line"><span class="lineno">  130</span>        }</div>
+<div class="line"><span class="lineno">  131</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  132</span>        <a class="code hl_function" href="classLogger.html#abeffd58a6beace1b1c01a5324227fd83">Logger::debug</a>(<span class="stringliteral">&quot;Sensor data not available.&quot;</span>);</div>
+<div class="line"><span class="lineno">  133</span>    }</div>
+<div class="line"><span class="lineno">  134</span> </div>
+<div class="line"><span class="lineno">  135</span>    delay(1000); <span class="comment">// Short delay for smoother blinking</span></div>
+<div class="line"><span class="lineno">  136</span>}</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
